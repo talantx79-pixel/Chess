@@ -11,28 +11,7 @@ jobs:
       - name: Скачать файлы репозитория
         uses: actions/checkout@v4
 
-      - name: Распаковать архив
+      - name: Распаковать и показать содержимое
         run: |
-          unzip "ChessGlass (1).zip" -d project_src
-          # Если внутри архива была еще одна папка, переносим файлы на уровень выше
-          if [ $(ls -A project_src | wc -l) -eq 1 ] && [ -d project_src/* ]; then
-            mv project_src/*/* project_src/
-          fi
-
-      - name: Настроить Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-
-      - name: Дать права на сборку и собрать APK
-        working-directory: ./project_src
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
-
-      - name: Сохранить готовый APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: ChessGlass-APK
-          path: project_src/app/build/outputs/apk/debug/*.apk
+          unzip -l "ChessGlass (1).zip"
+          
